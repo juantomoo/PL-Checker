@@ -1,11 +1,12 @@
-# IPTV Manager
+# PL-Checker / IPTV Manager
 
-Gestor de listas de reproducción IPTV con verificación de canales, detección de duplicados, vista previa y soporte de logos.
+Gestor de listas de reproducción IPTV con verificación de canales, detección de duplicados, vista previa y soporte de logos. Incluye extensión para VLC Media Player.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+![VLC](https://img.shields.io/badge/VLC-Extension-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-## Características
+## 🎯 Características
 
 - **Carga de playlists**: Soporta formatos M3U, M3U8 y XML (XMLTV)
 - **Drag & Drop**: Arrastra archivos directamente a la ventana
@@ -207,13 +208,13 @@ pytest -v
 
 ```text
 PL-Checker/
-├── iptv_manager.py       # Aplicación principal (~1500 líneas)
-├── test_iptv_full.py     # Tests unitarios (16 tests)
-├── test_functional.py    # Tests funcionales
-├── README.md             # Esta documentación
-├── pl_checker.lua        # Plugin VLC relacionado
-├── debug_pl_checker.lua  # Plugin VLC (debug)
-└── *.m3u / *.xml         # Archivos de ejemplo
+├── iptv_manager.py           # Aplicación GUI principal
+├── vlc-extensions/
+│   └── pl_checker.lua        # Extensión VLC v2.0
+├── README.md                 # Esta documentación
+├── LICENSE                   # Licencia MIT
+├── requirements.txt          # Dependencias Python
+└── .gitignore
 ```
 
 ## Solución de problemas
@@ -248,6 +249,57 @@ sudo apt install ffmpeg
 ### La GUI se congela
 
 Si la GUI se congela durante alguna operación, es un bug. Todas las operaciones pesadas (verificación, duplicados, categorización) deberían ejecutarse en segundo plano.
+
+---
+
+## 🔌 Extensión VLC Media Player
+
+PL-Checker incluye una extensión nativa para VLC que permite verificar playlists directamente desde el reproductor.
+
+### Instalación de la extensión VLC
+
+```bash
+# Linux
+cp vlc-extensions/pl_checker.lua ~/.local/share/vlc/lua/extensions/
+
+# macOS
+cp vlc-extensions/pl_checker.lua ~/Library/Application\ Support/org.videolan.vlc/lua/extensions/
+
+# Windows
+copy vlc-extensions\pl_checker.lua %APPDATA%\vlc\lua\extensions\
+```
+
+### Uso en VLC
+
+1. Abre VLC Media Player
+2. Carga una playlist (Archivo → Abrir lista de reproducción)
+3. Ve a **Ver → PL-Checker**
+4. Configura el timeout y conexiones paralelas
+5. Haz clic en **"▶ Iniciar Verificación"**
+
+### Funciones de la extensión
+
+| Función | Descripción |
+|---------|-------------|
+| **Verificar Playlist** | Comprueba todos los canales en paralelo usando curl |
+| **Guardar Playlist Limpia** | Exporta solo los canales válidos a un archivo M3U8 |
+| **Configuración** | Ajusta timeout (1-30s) y conexiones paralelas (1-50) |
+
+### Requisitos de la extensión
+
+- VLC Media Player 3.0+
+- `curl` instalado en el sistema
+
+```bash
+# Verificar curl
+curl --version
+
+# Instalar si no está disponible
+# Fedora: sudo dnf install curl
+# Ubuntu: sudo apt install curl
+```
+
+---
 
 ## Licencia
 
